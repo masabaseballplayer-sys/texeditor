@@ -1,0 +1,13 @@
+このアプリに入っている物とライセンス（詳しい条文は各配布元のもの）
+
+- e-upTeX / e-pTeX（pLaTeXの本体）、kpathsea、ptexenc：TeX Live 2026 のソースから。e-upTeX系は修正BSDなど、kpathseaはLGPL 2.1以降、TeX Liveの付属部分にGPL 2以降を含む
+- dvipdfmx（PDFを作る所）：GPL 2以降
+- zlib、libpng：それぞれのゆるいライセンス。zstd（ほどく所）：BSD
+- LaTeX本体とパッケージ、クラスファイル：LPPLなど。Debian/Ubuntuの自由な配布物（main/universe）に入っているものだけを使用
+- 日本語フォント 原ノ味（Harano Aji）：SIL OFL 1.1
+- 欧文フォント：AMSFonts（OFL）、Latin Modern（GUST Font License）、cm-super（GPL、PDFへの埋め込みは自由という例外つき）
+- PDFの表示 pdf.js 3.11.174：Apache 2.0
+- 書く欄 CodeMirror 6（lib/cm.js。view 6.44、state 6.7、commands 6.11 など）：MIT、Copyright (C) 2018 by Marijn Haverbeke and others
+- Emscripten の実行部分：MIT / NCSA
+
+変えた所：ブラウザ用の小さな設定ファイル、itemizeの●などの対応表、紙の大きさの小さな置きかえ（libpaperは未使用）。TeXと組版のソースは変えていない（Ubuntuの修正のみ）。

@@ -1,0 +1,59 @@
+\documentclass[dvipdfmx,11pt,a4paper]{jsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,bm,mathtools}
+\usepackage{enumerate}
+\usepackage{graphicx,xcolor}
+\usepackage[dvipdfmx,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{pxjahyper}
+\theoremstyle{definition}
+\newtheorem{thm}{定理}[section]
+\newtheorem{df}[thm]{定義}
+\newtheorem{lem}[thm]{補題}
+\renewcommand{\proofname}{\textbf{証明}}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\title{見本の文書}
+\author{見本 太郎}
+\date{\today}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{はじめに}
+これはpLaTeXの見本です。日本語の文章と、$e^{i\pi}+1=0$ のような文中の数式、「かぎ括弧」、句読点の並び、English words と和文の間の空きを確かめます。
+\textbf{太字（ゴシック）}、\textgt{ゴシック体}、\emph{emphasis} も使います。高崎など\footnote{脚注の見本です。}。
+\begin{df}\label{def:conv}
+数列 $\{a_n\}$ が $\alpha\in\R$ に\textbf{収束する}とは、任意の $\varepsilon>0$ に対して、ある $N\in\mathbb{N}$ が存在して
+\begin{equation}\label{eq:conv}
+n\ge N \implies |a_n-\alpha|<\varepsilon
+\end{equation}
+が成り立つことをいう。
+\end{df}
+\begin{thm}[一意性]\label{thm:uniq}
+収束する数列の極限はただ一つである。
+\end{thm}
+\begin{proof}
+$\alpha,\beta$ をともに極限とする。定義\ref{def:conv}の\eqref{eq:conv}より、十分大きい $n$ で
+\begin{align}
+|\alpha-\beta| &\le |\alpha-a_n|+|a_n-\beta| \notag\\
+&< \varepsilon+\varepsilon = 2\varepsilon
+\end{align}
+となる。$\varepsilon>0$ は任意だから $\alpha=\beta$ である。
+\end{proof}
+\section{いろいろな数式}
+\begin{enumerate}[(1)]
+\item 積分 $\displaystyle\int_0^1 x^2\,dx=\frac13$、和 $\displaystyle\sum_{k=1}^n k=\frac{n(n+1)}2$。
+\item 行列と場合分け
+\[
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\qquad
+f(x)=\begin{cases}x^2&(x\ge0),\\-x&(x<0).\end{cases}
+\]
+\item 記号 $\mathscr{F},\ \mathcal{L},\ \bm{x},\ \nabla\cdot\bm{u},\ \partial\Omega,\ \coloneqq$。
+\end{enumerate}
+\begin{figure}[htbp]\centering
+\includegraphics[width=4cm]{zu.png}
+\caption{画像の見本}\label{fig:a}
+\end{figure}
+図\ref{fig:a}と定理\ref{thm:uniq}を参照\cite{sample}。
+\begin{thebibliography}{9}
+\bibitem{sample} 見本 太郎, 見本の本, 見本出版, 2027.
+\end{thebibliography}
+\end{document}

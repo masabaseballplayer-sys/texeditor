@@ -1,0 +1,42 @@
+\documentclass[dvipdfmx,11pt,a4paper,oneside,openany]{jsbook}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,bm,mathtools}
+\usepackage{enumitem,booktabs,tabularx,setspace}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx]{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathmorphing,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage[dvipdfmx]{hyperref}
+\usepackage{pxjahyper}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black}
+\newtheorem{theorem}{定理}[chapter]
+\newtcolorbox{memo}[1]{enhanced,breakable,colback=green!4,colframe=green!40!black,title={#1}}
+\begin{document}
+\frontmatter\tableofcontents\mainmatter
+\chapter{図と囲み}
+\section{囲み}
+\begin{memo}{考え方}
+囲みの中の文章です。$\displaystyle \lim_{x\to0}\frac{\sin x}{x}=1$。
+\end{memo}
+\begin{theorem} 閉区間上の連続関数は最大値をもつ。\end{theorem}
+\section{図}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-0.5,0)--(4,0) node[right]{$x$}; \draw[->] (0,-0.5)--(0,3) node[above]{$y$};
+\fill[pattern=north east lines] (1,0) rectangle (2,1.5);
+\draw[thick,domain=0:3.5,samples=60] plot (\x,{1+sin(\x r)});
+\node[draw,ellipse,right=of {(3,2)}]{節点};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=5cm,xlabel={$x$},ylabel={$y$},grid=major]
+\addplot[blue,domain=-2:2,samples=80]{x^3-x};
+\addplot[red,domain=-2:2,samples=80]{exp(-x^2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{table}[htbp]\centering\caption{表の見本}
+\begin{tabularx}{.7\linewidth}{lXr}\toprule 項目&内容&値\\\midrule あ&説明文&1.00\\い&説明文&2.50\\\bottomrule\end{tabularx}
+\end{table}
+\end{document}

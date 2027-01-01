@@ -1,0 +1,20 @@
+% ブラウザ用の最小設定。最初に書いた値が優先される。
+TEXMFROOT = /tl
+TEXMFDIST = /tl/texmf
+TEXMFMAIN = /tl/texmf
+TEXMFLOCAL = /tl/none
+TEXMFSYSVAR = /tl/none
+TEXMFSYSCONFIG = /tl/none
+TEXMFHOME = /tl/none
+TEXMFVAR = /tl/none
+TEXMFCONFIG = /tl/none
+TEXMFDBS = {!!/tl/texmf}
+TEXMF = {!!/tl/texmf}
+TEXMFCNF = /tl/texmf/web2c
+shell_escape = f
+openout_any = p
+font_mem_size = 3000000
+MKTEXPK = 0
+MKTEXTFM = 0
+MKTEXTEX = 0
+MKTEXFMT = 0
