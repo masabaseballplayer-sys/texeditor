@@ -7,6 +7,7 @@ E=""; for x in makeindexk; do [ -n "$WITH_INDEX" ] && E="$E texk/$x"; done
 tar $X --exclude='*/tests' --exclude=autom4te.cache --sort=name --owner=0 --group=0 --numeric-owner --mtime=2026-03-03 -cf - configure configure.ac aclocal.m4 version.ac tardate.ac Makefile.am Makefile.in am README* build-aux m4 debian/copyright debian/changelog texk/README texk/kpathsea texk/ptexenc texk/dvipdfm-x texk/web2c $E | xz -9e > $S/texlive-src-used.tar.xz
 cd $W; cp libs.sh tl.sh mk1.sh mk2.sh link.sh zstd.sh build_all.sh used.txt ec-lm.map ini/files.txt $S/build/; cp stub/*.c $S/stub/; for f in pfx/include/paper.h stub/paper.h; do [ -f $f ] && cp $f $S/stub/; done
 cp tools/{stage.py,pack.py,eclm.py,mkfmt.cjs,node.cjs,engine.js,texmf-head.cnf,build_web.py,mk_source.sh} $S/tools/ 
+mkdir -p $S/editor; cp cm/entry.js cm/package.json $S/editor/; [ -f mk3.sh ] && cp mk3.sh $S/build/; [ -f tools/stage_bib.py ] && cp tools/stage_bib.py $S/tools/
 chroot .. dpkg-query -W -f '${Package} ${Version}\n' 'texlive*' lmodern 'cm-super*' 'fonts-haranoaji*' 'fonts-ipa*' 2>/dev/null | awk 'NF==2' > $S/packages.txt
 cat > $S/README.md <<'R'
 # ソースと作り方
@@ -17,6 +18,7 @@ cat > $S/README.md <<'R'
 - `stub/`：ブラウザにない機能（用紙の設定、パスワードの入力）の小さな置きかえ
 - `build/`、`tools/`：変換とまとめに使ったもの
 - `packages.txt`：`bin/core.bin` と `bin/wide.bin` に入れたファイルのもと（Ubuntu のパッケージ名と版）。どのファイルが入っているかは `bin/core.json` と `bin/wide.json` にあります
+- `editor/`：書く欄（`lib/cm.js`）のもと。CodeMirror 6 を esbuild で1つにまとめただけです
 - そのほか：zlib 1.3.2、libpng 1.6.59、Zstandard 1.5.7（どれも Ubuntu のソースパッケージ）、Emscripten 6.0.5
 
 ## 手順

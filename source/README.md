@@ -6,6 +6,7 @@
 - `stub/`：ブラウザにない機能（用紙の設定、パスワードの入力）の小さな置きかえ
 - `build/`、`tools/`：変換とまとめに使ったもの
 - `packages.txt`：`bin/core.bin` と `bin/wide.bin` に入れたファイルのもと（Ubuntu のパッケージ名と版）。どのファイルが入っているかは `bin/core.json` と `bin/wide.json` にあります
+- `editor/`：書く欄（`lib/cm.js`）のもと。CodeMirror 6 を esbuild で1つにまとめただけです
 - そのほか：zlib 1.3.2、libpng 1.6.59、Zstandard 1.5.7（どれも Ubuntu のソースパッケージ）、Emscripten 6.0.5
 
 ## 手順

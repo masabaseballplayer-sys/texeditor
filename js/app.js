@@ -191,7 +191,7 @@ async function done(r){
   if(r.pdf){document.body.dataset.tab='pdf';tabs();pdf=r.pdf;sync=r.sync; // 先にPDFの側を出す（幅が決まらないと、ぼやけた絵になる）
    if(url)URL.revokeObjectURL(url);url='';
     const n=await show(r.pdf).catch(e=>{note('PDFの表示: '+e.message);info('PDFはできましたが、画面に出せませんでした：'+e.message,true);return -1;});
-    if(n!==-1) info((er.length?(last.images.length?'入っていない画像があります。そこは灰色にしてPDFにしました。':'エラーがありますが、できた所までをPDFにしました。'):'PDFができました。')+(n||'?')+'ページ、'+sec+'秒（組版'+r.runs+'回）、メモリ'+Math.round(heap/1e6)+'MB',er.length>0);
+    if(n!==-1) info((er.length?(last.images.length?'入っていない画像があります。そこは灰色にしてPDFにしました。':'エラーがありますが、できた所までをPDFにしました。'):'PDFができました。')+(n||'?')+'ページ、'+sec+'秒',er.length>0),note('組版'+r.runs+'回、メモリ'+Math.round(heap/1e6)+'MB');
   }else info('PDFになりませんでした（'+sec+'秒）。下のエラーを見てください。',true);
   paint();
 }

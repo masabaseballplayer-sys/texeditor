@@ -2,7 +2,7 @@
 // 大きな2つ（bin/ の .bin）は、時間切れで止まらないよう画面の側（js/web.js）が取りこむ。
 // 下の VER・FILES・BIG は build_web.py が書く。中身が変わると VER も変わり、新しい版として配られる。
 "use strict";
-const VER = "1-335ba46736";
+const VER = "1-a194d12577";
 const FILES = {
  "LICENSES.txt": "0893f3d1690682e3e2012946588ac297244b5c6ed5a28d8bbd254882fa6642f3",
  "bin/core.json": "0375a126a95b44fcb5b97c813e4fd2837ba982f527549272ab7931b7a78f33ff",
@@ -13,8 +13,8 @@ const FILES = {
  "icons/icon-180.png": "7f538783de0fd21aaab0e0959bd7a84a43381fb6a9103fb7e219675feb7c7ad0",
  "icons/icon-192.png": "b5c791e4fb87bcf738e37d7f7db0d73990ff5bf6bdcfa445b294635e66ed1de1",
  "icons/icon-512.png": "89d9abe26da1764359adc673bb8f851c92fa3cbaff015193066b41c465e02890",
- "index.html": "09768cf7ed983508a77cef490f58ab69156f129141a33336724c0a4765cf1d6b",
- "js/app.js": "13674a6e2f087be60c4c9e57df40c3afda3658ff4da9d15aee272a775e730162",
+ "index.html": "4e21ad92e5842580507fbf0746f9590628067740eb128c06909779c743e33877",
+ "js/app.js": "e06568508090de7e1797c9a56e3ec6e5a416f660599208750bfed4ddbb6c26d9",
  "js/dvipdfmx.js": "3114e017aa10d07ed70e7d2e29dd3f1b3edb8baead0f881ae39254a945ff3da5",
  "js/editor.js": "9c62020d2e3a3ce19eb71a0571be001dd8beef18bb0d295d266ef5f92bb92d94",
  "js/engine.js": "11153e77b188771dca236fbc0b5d146c5ec23c92a74f6264bb5877c0bb324c68",
