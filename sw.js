@@ -2,9 +2,9 @@
 // 大きな2つ（bin/ の .bin）は、時間切れで止まらないよう画面の側（js/web.js）が取りこむ。
 // 下の VER・FILES・BIG は build_web.py が書く。中身が変わると VER も変わり、新しい版として配られる。
 "use strict";
-const VER = "1-5b366c5d47";
+const VER = "1-6520606fb2";
 const FILES = {
- "LICENSES.txt": "bb0738fbfa2e7de11c9fa644e9ff61c01634aaf01c70b539f109a91e3075629a",
+ "LICENSES.txt": "2ac16fc66499fe0df56e07e65be6c78f733552d3b1ca030ddb8f471e9cf87ccd",
  "bin/bib.bin": "f5a6e725b84a973553921ba62005c3b9a054d8d0c2160e5250ce2cb31896c23b",
  "bin/bib.json": "baf2889b2be005c5e73b5cbfa9852e36b21a42d895fd96c525f3ee953da017fc",
  "bin/core.json": "0375a126a95b44fcb5b97c813e4fd2837ba982f527549272ab7931b7a78f33ff",
@@ -12,26 +12,28 @@ const FILES = {
  "bin/euptex.wasm": "a5212a613085971749167d177a1c5d5c4f79a560509f97bc225b456d25cd6d3f",
  "bin/mendex.wasm": "0dbbac018e2a7701c6de5379c79bef231bf7d641e569300c0d8636fbc5577895",
  "bin/pbibtex.wasm": "4955324d4c81467a75d0976c1a9864cffb9fe34711656c33adc1d10de70a6133",
+ "bin/plus.bin": "6b825fe9760506a7c563c2ecc88a520e65686e069ea03887e1bf99ef47caf361",
+ "bin/plus.json": "1001a9931a49080883bd5339db010fbef51bc48dfb5e1110c5ba5fa02914401d",
  "bin/wide.json": "6712da9bc7a3651d46a6540e88fe76a5339368117d24b9298fcf315c833eb90a",
  "bin/zstd.wasm": "6866f7ce9a8ce185230319815169108784fd66d64dc5917401d988f9c47a66de",
  "icons/icon-180.png": "7f538783de0fd21aaab0e0959bd7a84a43381fb6a9103fb7e219675feb7c7ad0",
  "icons/icon-192.png": "b5c791e4fb87bcf738e37d7f7db0d73990ff5bf6bdcfa445b294635e66ed1de1",
  "icons/icon-512.png": "89d9abe26da1764359adc673bb8f851c92fa3cbaff015193066b41c465e02890",
- "index.html": "8e0e6f2ecbcd07a2bd38e99f82db1d41099c4645e03ad2d69a4016aaca13c4d2",
- "js/app.js": "6a6ccb35c6b2376199505b5ed934f5600537ec467d92f3adf1df98247a0d17cd",
+ "index.html": "848632f986b35b8b81fd29d5f92cf7cfa15432afa3e8a0457b45b5d6b4bac7e4",
+ "js/app.js": "63645c0704ab88264cbc2528bdd654ac8dfd4d94e7e60cbd68fbdb46e1c86174",
  "js/dvipdfmx.js": "3114e017aa10d07ed70e7d2e29dd3f1b3edb8baead0f881ae39254a945ff3da5",
  "js/editor.js": "9c62020d2e3a3ce19eb71a0571be001dd8beef18bb0d295d266ef5f92bb92d94",
- "js/engine.js": "8bd671a59e59b66019ffd5b84026b5f3f1622dadab0bd707426fb4eb9d0a20ee",
+ "js/engine.js": "477ac04bf4965ad8be3fe7f5ba989003d52cca0b55b0d38c12e584ae82dc2a62",
  "js/euptex.js": "73ce7c8ec5bd080bb55abc4ea801e4e07787094911906ebc7120dac6ae9a7627",
  "js/mendex.js": "f58054a27092880b585573abf06745be290f5baccfb079881a0b9b0ebd7e15ac",
  "js/pbibtex.js": "19d2f784b7662403b07db4d1a40270f1a5b66a9eec2584d8a18e1b8e72455317",
  "js/pdfview.js": "4b57b5e84e0bd5f962f3108b590c405e76124dcb83ab8d98bdc70c1152f3a87c",
  "js/store.js": "2672a9e60fe103876836912df054450cc4d928f44b4f9871d06c07ab25d522e4",
- "js/sync.js": "6917fcb64addaad3e60ac2907eca201c7b3e8e22aa74679db623fd22f44fc346",
+ "js/sync.js": "28b1549a99f5a0c9e4da3f12ca7f10499aa6dc7a3f755b8ce4cf3d31ba01f48c",
  "js/text.js": "3377dd71edfa45276c909162ff769c7cd77722e8fb7fad183d05bba688e14d14",
  "js/web.js": "de008a5a97abfabc289f0fbf97bed1e79f2c4dbe2408cd5ae04e63505d9f46cd",
- "js/worker.js": "b03d7147e049846fa2859f4338d2149bb57423ad2bafb35c756b268eeb6f1e66",
- "js/write.js": "16a848ac674f0b226f73ba29ee004b6b59876d638c79b17defac61f3c65b055a",
+ "js/worker.js": "e5c5cb72b0dd4ebc06b88fbde2ac08d56f391804c46e6220330b638719d6c701",
+ "js/write.js": "5e7ec923184ad30c083bd523d303cd96cdca462b61f7f2bfc4e1bad1ffb54d76",
  "js/zstd.js": "5f8b9bd3512c1965399bb016b7e9f0a20cbc40be064275f71b958349f61132c5",
  "lib/cm.js": "62651cb18c6f1dda823cf9cec28858aa4a04370439c53e05761aba079a05e70a",
  "lib/pdf-data.js": "20014820cb8bc21d535e0b6000fbea685327732378cad9b0702ace4d6e5b0f7c",
@@ -54,24 +56,35 @@ const BIG = {
   "size": 31136308
  }
 };
+// 使う人だけが取りこむもの（pdfLaTeXの部品）。はじめて使ったときにしまい、以後は圏外でも使える
+const OPT = {
+ "bin/pdftex.wasm": "5bd2d8bd088e3f974c781057b29efa3ab90a4b32902d991b0ddc22d05298f97e",
+ "bin/bibtex.wasm": "8262af1a780bf0c4c9137f15f4df1b9b4335781c07e4e1876e85e8835cb4ee2a",
+ "bin/pdf.json": "73816ae61d502aba97de1b768ec9c0a581ab3ca175cf99ea5b74e5fea1b0a297",
+ "bin/pdf.bin": "9609da5e957582561db1ff06131d66a385a8b2497e6c661080d2481f6cd3fc08",
+ "js/bibtex.js": "b88e99473e10f3f19c2a6d4826151da065c642d17519af25ce54c7b30e014614",
+ "js/pdftex.js": "74563f66f9c5cdcbd1c3fc470a89b4acf6add432a3652f1bf2e7399a60dad35d"
+};
 // 同じ github.io のほかのアプリと保存場所が共通なので、この名前で始まるものだけを扱う
-const PRE = "platex-web:", CACHE = PRE + VER, BIGC = PRE + "big";
-const ROOT = self.registration.scope, urlOf = (f) => new URL(f, ROOT).href, bigUrl = (f) => urlOf(f) + "?h=" + BIG[f].sha.slice(0, 16);
+const PRE = "platex-web:", CACHE = PRE + VER, BIGC = PRE + "big", OPTC = PRE + "opt";
+const ROOT = self.registration.scope, urlOf = (f) => new URL(f, ROOT).href, bigUrl = (f) => urlOf(f) + "?h=" + BIG[f].sha.slice(0, 16), optUrl = (f) => urlOf(f) + "?h=" + OPT[f].slice(0, 16);
 const hashOf = async (b) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", b)), (n) => n.toString(16).padStart(2, "0")).join("");
 
 /** 1つのファイルを手に入れる。前の版と同じ中身なら使い回し、違えば取り寄せて、中身が合うか確かめる */
-async function take(f, olds) {
-  for (const c of olds) { const r = await c.match(urlOf(f)); if (r && r.headers.get("x-sha") === FILES[f]) return r; }
-  const r = await fetch(urlOf(f) + "?v=" + FILES[f].slice(0, 12), { cache: "no-store" });
+async function take(f, olds, L = FILES) {
+  for (const c of olds) { const r = await c.match(urlOf(f)); if (r && r.headers.get("x-sha") === L[f]) return r; }
+  const r = await fetch(urlOf(f) + "?v=" + L[f].slice(0, 12), { cache: "no-store" });
   if (!r.ok) throw new Error(f + " " + r.status);
   const b = await r.arrayBuffer();
-  if ((await hashOf(b)) !== FILES[f]) throw new Error("まだ古いものが配られています: " + f); // 次に確かめるときにやり直す
-  return new Response(b, { headers: { "content-type": r.headers.get("content-type") || "application/octet-stream", "x-sha": FILES[f] } });
+  if ((await hashOf(b)) !== L[f]) throw new Error("まだ古いものが配られています: " + f); // 次に確かめるときにやり直す
+  return new Response(b, { headers: { "content-type": r.headers.get("content-type") || "application/octet-stream", "x-sha": L[f] } });
 }
 async function fill() {
   const c = await caches.open(CACHE), olds = [];
-  for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== CACHE && k !== BIGC) olds.push(await caches.open(k));
+  for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== CACHE && k !== BIGC && k !== OPTC) olds.push(await caches.open(k));
   for (const f of Object.keys(FILES)) if (!(await c.match(urlOf(f)))) await c.put(urlOf(f), await take(f, olds));
+  const o = await caches.open(OPTC), ks = (await o.keys()).map((q) => q.url); // 前の版で使っていた人には、新しい版のものも入れておく
+  for (const f of Object.keys(OPT)) if (!ks.includes(optUrl(f)) && ks.some((u) => u.startsWith(urlOf(f) + "?h="))) await o.put(optUrl(f), await take(f, [], OPT));
 }
 async function tellWhy(e) {
   for (const c of await self.clients.matchAll({ includeUncontrolled: true, type: "window" })) c.postMessage({ why: String((e && e.message) || e).slice(0, 120) });
@@ -79,9 +92,10 @@ async function tellWhy(e) {
 }
 self.addEventListener("install", (e) => e.waitUntil(fill().catch(tellWhy)));
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== CACHE && k !== BIGC) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== CACHE && k !== BIGC && k !== OPTC) await caches.delete(k);
   const c = await caches.open(BIGC), ok = new Set(Object.keys(BIG).map(bigUrl)); // 使わなくなった大きなファイルを片づける
   for (const q of await c.keys()) if (!ok.has(q.url)) await c.delete(q);
+  const o = await caches.open(OPTC), oo = new Set(Object.keys(OPT).map(optUrl)); for (const q of await o.keys()) if (!oo.has(q.url)) await o.delete(q);
   await self.clients.claim();
 })()));
 self.addEventListener("message", (e) => {
@@ -96,6 +110,7 @@ self.addEventListener("fetch", (e) => {
   if (q.method !== "GET" || !u.startsWith(ROOT) || /[?&](v|h)=/.test(q.url)) return;
   const f = u.slice(ROOT.length) || "index.html";
   if (has(BIG, f)) e.respondWith(caches.open(BIGC).then((c) => c.match(bigUrl(f))).then((r) => r || fetch(q)));
+  else if (has(OPT, f)) e.respondWith(caches.open(OPTC).then(async (c) => { const r = await c.match(optUrl(f)); if (r) return r; const n = await take(f, [], OPT); await c.put(optUrl(f), n.clone()); return n; }));
   else if (has(FILES, f)) e.respondWith(caches.open(CACHE).then((c) => c.match(urlOf(f))).then((r) => r || fetch(q)));
   else if (q.mode === "navigate") e.respondWith(fetch(q).catch(() => caches.open(CACHE).then((c) => c.match(urlOf("index.html"))).then((r) => r || Response.error())));
 });

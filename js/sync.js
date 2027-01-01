@@ -1,7 +1,8 @@
 'use strict';
 // PDFの場所とTeXの行を結ぶ（SyncTeXの記録を読む）。場所の単位は、ページの左上からのポイント（1/72インチ）
 self.Sync=class{
-  constructor(bytes){ // ファイル名だけ内部の文字コード（EUC）の行があるので、行ごとに読み分ける
+  constructor(bytes,pdf=false){ // pdf：pdfTeXの記録は、1インチの余白がもう足してある
+    const O=pdf?0:72; // ファイル名だけ内部の文字コード（EUC）の行があるので、行ごとに読み分ける
     let s;try{s=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(e){s=new TextDecoder('euc-jp').decode(bytes);}
     this.files=new Map();this.pages=[];let mag=1000,unit=1,cur=null,stack=[];
     const K=72/72.27/65536;let k=K;
@@ -12,7 +13,7 @@ self.Sync=class{
       else if(c===85&&s.startsWith('Unit:',i))k=K*mag/1000*(unit=+s.slice(i+5,j));
       else if(c===41||c===93)stack.pop();
       else if(cur&&(c===40||c===91||c===104||c===118||c===120||c===107||c===103||c===36||c===114)){ // ( [ h v x k g $ r
-        const m=s.slice(i+1,j).split(/[,:]/),r={t:+m[0],l:+m[1],x:72+m[2]*k,y:72+m[3]*k};
+        const m=s.slice(i+1,j).split(/[,:]/),r={t:+m[0],l:+m[1],x:O+m[2]*k,y:O+m[3]*k};
         if(c===40||c===91||c===104||c===118||c===114){r.w=m[4]*k;r.h=m[5]*k;r.d=m[6]*k;}
         r.up=stack.length?stack[stack.length-1]:null;
         if(c===40||c===91){stack.push(r);if(c===40&&r.w>0&&r.h+r.d>0)cur.box.push(r);}else if(!(c===103||c===107)||r.up)cur.leaf.push(r);

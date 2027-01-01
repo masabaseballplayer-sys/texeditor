@@ -19,7 +19,8 @@ once('<main>','<p id="home" hidden style="margin:0;padding:8px 16px;font-size:14
 once('/*WEB*/</script>','</script>\n<script src="js/web.js"></script>')
 open(O+'/index.html','w',encoding='utf-8').write(s)
 json.dump({"name":NAME,"short_name":NAME,"lang":"ja","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#0b5d73","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}]},open(O+'/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
-F={};BIG={}
+F={};BIG={};OPT={}
+OPTIONAL=('js/pdftex.js','js/bibtex.js','bin/pdftex.wasm','bin/bibtex.wasm','bin/pdf.bin','bin/pdf.json') # pdfLaTeXを使う人だけ
 for r,ds,fs in os.walk(O):
     for f in fs:
         p=os.path.relpath(os.path.join(r,f),O)
@@ -32,8 +33,9 @@ for r,ds,fs in os.walk(O):
     for f in fs:
         p=os.path.relpath(os.path.join(r,f),O)
         if p in('sw.js','README.md') or f.startswith('.') or p.startswith(('source/','licenses/')) or p in BIG: continue
-        F[p]=hashlib.sha256(open(os.path.join(O,p),'rb').read()).hexdigest()
+        (OPT if p in OPTIONAL else F)[p]=hashlib.sha256(open(os.path.join(O,p),'rb').read()).hexdigest()
 F=dict(sorted(F.items())); t=open(W+'/sw.js',encoding='utf-8').read()
-v='1-'+hashlib.sha256((json.dumps(F)+json.dumps(BIG)+t).encode()).hexdigest()[:10]
-open(O+'/sw.js','w',encoding='utf-8').write(t.replace('__VER__',v).replace('__FILES__',json.dumps(F,indent=1)).replace('__BIG__',json.dumps(BIG,indent=1)))
+v='1-'+hashlib.sha256((json.dumps(F)+json.dumps(BIG)+json.dumps(OPT)+t).encode()).hexdigest()[:10]
+open(O+'/sw.js','w',encoding='utf-8').write(t.replace('__VER__',v).replace('__FILES__',json.dumps(F,indent=1)).replace('__BIG__',json.dumps(BIG,indent=1)).replace('__OPT__',json.dumps(OPT,indent=1)))
+assert len(OPT)==len(OPTIONAL)
 print(v,len(F),'files',round(sum(os.path.getsize(O+'/'+p) for p in F)/1e6,1),'MB ＋ 大きなファイル',round(sum(b['size'] for b in BIG.values())/1e6,1),'MB')

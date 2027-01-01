@@ -31,7 +31,7 @@ self.Write=(()=>{
   /** src の line 行目の近くで、word（触った所のまわりの文字）と at（その中の何文字目か）が合う所。{from,to} か null */
   function refine(src,line,word,at,far=6000){
     const L=src.split('\n');let base=0;for(let i=0;i<line-1&&i<L.length;i++)base+=L[i].length+1;const {t,m}=squeeze(src);if(!t)return null;
-    for(const n of [10,7,5,3]){if(word.length<n)continue;const a=Math.max(0,Math.min(word.length-n,at-(n>>1))),w=word.slice(a,a+n);if(!/[ぁ-んァ-ヶ一-龠]/.test(w))continue;let best=-1,s=far;
+    for(const n of [10,7,5,3]){if(word.length<n)continue;const a=Math.max(0,Math.min(word.length-n,at-(n>>1))),w=word.slice(a,a+n);if(!/[ぁ-んァ-ヶ一-龠]/.test(w)&&!(n>6&&/[A-Za-z]{4}/.test(w)))continue;let best=-1,s=far;
       for(let i=t.indexOf(w);i>=0;i=t.indexOf(w,i+1)){const d=Math.abs(m[i]-base);if(d<s){s=d;best=i;}}if(best>=0)return{from:m[best],to:m[best+n-1]+1};}
     return null;}
   /** \end{equation} などに当たったときは、式の中身の行にする */

@@ -20,17 +20,22 @@ async function start(S){
   eng=new PTeX.Engine({tex:{factory:euptexModule,wasm:tm},dvi:{factory:dvipdfmxModule,wasm:dm},packs:[new PTeX.Pack(z,J(ci),cb)]});
   let tp;eng.tools=()=>tp=tp||(async()=>{ // 文献と索引の道具は、使う文書のときだけ読む
     importScripts(B+'js/pbibtex.js',B+'js/mendex.js');const [bw,mw,bi,bb]=await Promise.all(['pbibtex.wasm','mendex.wasm','bib.json','bib.bin'].map(f=>bytes(f))),[bm,mm]=await Promise.all([WebAssembly.compile(bw),WebAssembly.compile(mw)]);
-    return {bib:{factory:pbibtexModule,wasm:bm},idx:{factory:mendexModule,wasm:mm},packs:[eng.packs[0],new PTeX.Pack(z,J(bi),bb)]};})().catch(e=>{tp=null;throw new Error('文献と索引の道具を読めません: '+e.message);});
+    return {bib:{factory:pbibtexModule,wasm:bm},get bib8(){return eng.bib8},idx:{factory:mendexModule,wasm:mm},packs:[eng.packs[0],new PTeX.Pack(z,J(bi),bb)]};})().catch(e=>{tp=null;throw new Error('文献と索引の道具を読めません: '+e.message);});
+  // pdfLaTeXの部品は、使う文書のときだけ読む
+  const pdf=self.pdfParts=()=>pp=pp||(async()=>{const [tw,bw,pi,pb]=await Promise.all([bytes('pdftex.wasm'),bytes('bibtex.wasm'),bytes('pdf.json'),bytes('pdf.bin')]);importScripts(B+'js/pdftex.js',B+'js/bibtex.js');
+    const [tm,bm]=await Promise.all([WebAssembly.compile(tw),WebAssembly.compile(bw)]);eng.pdf={factory:pdftexModule,wasm:tm};eng.bib8={factory:bibtexModule,wasm:bm};await widePromise;join();return [...eng.packs,new PTeX.Pack(z,J(pi),pb)];})().catch(e=>{pp=null;throw new Error('pdfLaTeXの部品を読めません。電波のある所で、もう一度試してください（'+e.message+'）');});
+  let pp;eng.packsFor=async k=>{if(k==='pdflatex'){if(!pp)say('step',{s:'pdfLaTeXの部品を読み込んでいます'});return pdf();}if(k==='uplatex'&&!wide){say('step',{s:'追加のパッケージを待っています'});await widePromise;}join();return eng.packs;};
   say('core',{ms:performance.now()-t});
-  widePromise=(async()=>{const [wi,wb]=await Promise.all([bytes('wide.json'),bytes('wide.bin',S.wide,'追加のパッケージ')]); wide=new PTeX.Pack(z,J(wi),wb); say('wide',{ms:performance.now()-t});})();
+  widePromise=(async()=>{const [wi,wb,pi,pb]=await Promise.all([bytes('wide.json'),bytes('wide.bin',S.wide,'追加のパッケージ'),bytes('plus.json'),bytes('plus.bin')]); wide=[new PTeX.Pack(z,J(wi),wb),new PTeX.Pack(z,J(pi),pb)]; say('wide',{ms:performance.now()-t});})();
   widePromise.catch(e=>say('widefail',{msg:e.message}));
 }
+const join=()=>{if(wide&&eng.packs.length===1) eng.packs=[eng.packs[0],...wide];};
 async function make(m){
-  if(wide&&eng.packs.length===1) eng.packs=[eng.packs[0],wide];
-  let r=await eng.compile(m.files,m.main,s=>say('step',{s}),m.key);
-  if(eng.packs.length===1&&/File `[^']+' not found|I can't find file|Font .* not loadable/.test(r.log)){
-    say('step',{s:'追加のパッケージを待っています'}); await widePromise; eng.packs=[eng.packs[0],wide]; r=await eng.compile(m.files,m.main,s=>say('step',{s}),m.key);
+  join();
+  let r=await eng.compile(m.files,m.main,s=>say('step',{s}),m.key,m.kind);
+  if(eng.packs.length===1&&(/File `[^']+' not found|I can't find file|Font .* not loadable/.test(r.log)||!r.pdf&&/Could not locate/.test(r.dlog))){
+    say('step',{s:'追加のパッケージを待っています'}); await widePromise; join(); r=await eng.compile(m.files,m.main,s=>say('step',{s}),m.key,m.kind);
   }
   say('done',{r});
 }
-onmessage=e=>{const m=e.data;(m.t==='start'?(BIG=m.big||{},start(m.size)):make(m)).catch(x=>say('fail',{msg:String(x&&x.message||x)}));};
+onmessage=e=>{const m=e.data;(m.t==='start'?(BIG=m.big||{},start(m.size)):m.t==='need'?self.pdfParts().then(()=>say('kind',{kind:m.kind})):make(m)).catch(x=>say('fail',{msg:String(x&&x.message||x)}));};

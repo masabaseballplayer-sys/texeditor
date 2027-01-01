@@ -15,6 +15,7 @@ class Pack{ // まとめファイル。中身は使う時だけほどく
     this.cache.set(i,b); this.opened+=ulen; return b;
   }
 }
+const OT='fonts/opentype/public/haranoaji',H='HaranoAji',SUB=[['Gothic-Regular','Gothic-Medium'],['Gothic-Bold','Gothic-Medium'],['Gothic-Heavy','Gothic-Medium'],['Gothic-ExtraLight','Gothic-Medium'],['Gothic-Light','Gothic-Medium'],['Gothic-Normal','Gothic-Medium'],['Mincho-ExtraLight','Mincho-Regular'],['Mincho-Light','Mincho-Regular'],['Mincho-Medium','Mincho-Regular'],['Mincho-SemiBold','Gothic-Medium'],['Mincho-Bold','Gothic-Medium'],['Mincho-Heavy','Gothic-Medium']].map(x=>x.map(n=>H+n+'.otf'));
 const LS=new WeakMap(); // ファイルの一覧は、組み合わせごとに1回だけ作る
 function mount(FS,packs){
   const dirs=new Map([['/',FS.root]]);
@@ -24,7 +25,7 @@ function mount(FS,packs){
     dirs.set(p,n); return n;};
   const ls=[],old=LS.get(packs);
   for(const pk of packs) for(const [d,files] of pk.ix.dirs){
-    const dn=dir(TR+(d?'/'+d:'')); ls.push('./'+d+':\n'+files.map(f=>f[0]).join('\n')+'\n');
+    const dn=dir(TR+(d?'/'+d:'')); ls.push('./'+d+':\n'+(d===OT?[...new Set(files.map(f=>f[0]).concat(SUB.map(x=>x[0])))]:files.map(f=>f[0])).join('\n')+'\n');
     for(const [name,bi,off,len] of files){
       const n=dn.node_ops.mknod(dn,name,33188,0);
       Object.defineProperty(n,'contents',{configurable:true,get(){return pk.block(bi).subarray(off,off+len)},set(){}});
@@ -32,6 +33,9 @@ function mount(FS,packs){
     }
   }
   const t=old||'% ls-R -- filename database for kpathsea; do not change this line.\n'+ls.join('\n');
+  // 入れていない太さの和文は、いちばん近い書体で代わりをする（1つ約6MBあるため）。太い明朝は、見分けがつくようにゴシックにする
+  const fd=dirs.get(TR+'/'+OT);if(fd)for(const [n,m] of SUB){let a;try{a=FS.lookupNode(fd,m);FS.lookupNode(fd,n);continue;}catch(e){if(!a)continue;}const x=fd.node_ops.mknod(fd,n,33188,0);
+    Object.defineProperty(x,'contents',{configurable:true,get(){return a.contents},set(){}});Object.defineProperty(x,'usedBytes',{configurable:true,get(){return a.usedBytes},set(){}});}
   const u=typeof t==='string'?new TextEncoder().encode(t):t; LS.set(packs,u); FS.writeFile(TR+'/ls-R',u);
 }
 // 1回の実行ごとに新しい部屋を作り、作業ファイルだけ持ち越す。
@@ -65,6 +69,10 @@ const dec=u=>new TextDecoder().decode(u);
 // TeXの記録は、ファイル名だけが内部の文字コード（EUC）で出る行がある。行ごとに読み分ける
 const decLog=u=>{const one=new TextDecoder('utf-8',{fatal:true});try{return one.decode(u);}catch(e){}const euc=new TextDecoder('euc-jp'),out=[];let a=0;
   for(let i=0;i<=u.length;i++)if(i===u.length||u[i]===10){const l=u.subarray(a,i);try{out.push(one.decode(l));}catch(e){out.push(euc.decode(l));}a=i+1;}return out.join('\n');};
+// TeXの種類。bib は文献の道具の名前と引数。dvi を出すものは、そのあと dvipdfmx でPDFにする
+const KINDS={platex:{prog:'platex',tex:'tex',dvi:true,bib:['bib','pbibtex',['-kanji=utf8']]},
+  uplatex:{prog:'uplatex',tex:'tex',dvi:true,bib:['bib','upbibtex',['-kanji=utf8']]},
+  pdflatex:{prog:'pdflatex',tex:'pdf',dvi:false,bib:['bib8','bibtex',[]]}};
 class Engine{
   constructor(o){Object.assign(this,o);} // tex:{factory,wasm}, dvi:{factory,wasm}, packs, fmt
   /** pBibTeX と mendex を、要るときだけ回す。結果（.bbl・.ind）が変わったら true */
@@ -74,8 +82,8 @@ class Engine{
     if(data&&!files[job+'.bbl']){
       const bibs=data[1].split(',').map(x=>x.trim().replace(/\.bib$/,'')+'.bib'),sig=want+'\0'+Object.keys(files).filter(k=>/\.(bib|bst)$/i.test(k)).map(k=>k+sum(files[k])).join();
       if(st.bibSig!==sig||!all[job+'.bbl']){
-        onstep('文献をまとめています');const t=await this.tools(),r=await run(t.bib.factory,t.bib.wasm,t.packs,'pbibtex',['-kanji=utf8',job],all,f=>f===job+'.bbl'||f===job+'.blg');
-        st.bibSig=sig;this.blg=(r.files[job+'.blg']?decLog(r.files[job+'.blg']):r.out).replace(/^/,'');steps.push({name:'pbibtex',...r.t,code:r.code,heap:r.heap});
+        onstep('文献をまとめています');const t=await this.tools(),[bn,prog,args]=this.kind.bib,r=await run(t[bn].factory,t[bn].wasm,t.packs,prog,[...args,job],all,f=>f===job+'.bbl'||f===job+'.blg');
+        st.bibSig=sig;this.blg=(r.files[job+'.blg']?decLog(r.files[job+'.blg']):r.out).replace(/^/,'');steps.push({name:prog,...r.t,code:r.code,heap:r.heap});
         const b=r.files[job+'.bbl'];if(b&&r.code<3&&!same(b,all[job+'.bbl'])){all[job+'.bbl']=b;changed=true;}
       }
       notes.bib=this.blg;
@@ -90,12 +98,13 @@ class Engine{
     return changed;
   }
   /* files: {名前（フォルダつきも可）: Uint8Array|文字列}, main: 'x.tex', key: 文書ごとの目印（補助ファイルをほかの文書と混ぜない） */
-  async compile(files,main,onstep=()=>{},key=''){
+  async compile(files,main,onstep=()=>{},key='',kind='platex'){
+    const Q=KINDS[kind]||KINDS.platex,packs=this.packsFor?await this.packsFor(kind):this.packs;key+='\0'+kind;this.kind=Q;
     if(this.key!==key){this.key=key;this.state={};}
     const T=performance.now(),job=main.replace(/\.tex$/,''),st=this.state||(this.state={}),steps=[];
     const all={};for(const k in st)if(st[k] instanceof Uint8Array)all[k]=st[k];Object.assign(all,files);
-    for(const k in files) if(/\.(png|jpe?g|pdf)$/i.test(k)&&!files[k.replace(/\.[^.]+$/,'.xbb')]){
-      const r=await run(this.dvi.factory,this.dvi.wasm,this.packs,'extractbb',['-x','-q',k],{[k]:files[k]},f=>/\.xbb$/.test(f));
+    if(Q.dvi) for(const k in files) if(/\.(png|jpe?g|pdf)$/i.test(k)&&!files[k.replace(/\.[^.]+$/,'.xbb')]){
+      const r=await run(this.dvi.factory,this.dvi.wasm,packs,'extractbb',['-x','-q',k],{[k]:files[k]},f=>/\.xbb$/.test(f));
       Object.assign(all,r.files); steps.push({name:'extractbb '+k,...r.t,code:r.code,out:r.out});
     }
     let log='',code=0,n=0;
@@ -105,20 +114,22 @@ class Engine{
     let prev=sigOf(all);
     for(;n<6;){
       n++; onstep('組版 '+n+'回目');
-      const r=await run(this.tex.factory,this.tex.wasm,this.packs,'platex',['-progname=platex','-fmt=platex','-interaction=nonstopmode','-file-line-error','-synctex=-1',main],this.fmt?{...all,'platex.fmt':this.fmt}:all,aux);
+      const r=await run(this[Q.tex].factory,this[Q.tex].wasm,packs,Q.prog,['-progname='+Q.prog,'-fmt='+Q.prog,'-interaction=nonstopmode','-file-line-error','-synctex=-1',main],all,Q.dvi?aux:f=>aux(f)||f===job+'.pdf');
       Object.assign(all,r.files); code=r.code; log=r.files[job+'.log']?decLog(r.files[job+'.log']):r.out;
-      steps.push({name:'platex',...r.t,code,heap:r.heap});
+      steps.push({name:Q.prog,...r.t,code,heap:r.heap});
       const sig=sigOf(r.files);
       const again=sig!==prev; prev=sig;
-      if(!r.files[job+'.dvi']||code<0) break;
+      if(!r.files[job+'.'+(Q.dvi?'dvi':'pdf')]||code<0) break;
       const more=await this.extra(all,files,st,job,notes,steps,onstep); // 文献と索引。作り直したら、もう一度組む
       if(!more&&!again&&!/Rerun to get|Rerun LaTeX/.test(log)) break;
     }
-    if(all[job+'.dvi']) for(const k in all){if(keepSt(k)&&!(k in files)) st[k]=all[k];} else this.state={}; // だめだった時の補助ファイルは次に使わない
+    const out=all[job+'.'+(Q.dvi?'dvi':'pdf')];
+    if(out&&!files[job+'.pdf']) for(const k in all){if(keepSt(k)&&!(k in files)) st[k]=all[k];} else this.state={}; // だめだった時の補助ファイルは次に使わない
     let pdf=null,dlog='';
-    if(all[job+'.dvi']){
+    if(!Q.dvi){pdf=out&&!files[job+'.pdf']&&dec(out.subarray(-64)).includes('%%EOF')?out:null;}
+    else if(out){
       onstep('PDFにする');
-      const r=await run(this.dvi.factory,this.dvi.wasm,this.packs,'dvipdfmx',['-o',job+'.pdf',job+'.dvi'],all,f=>f===job+'.pdf');
+      const r=await run(this.dvi.factory,this.dvi.wasm,packs,'dvipdfmx',['-o',job+'.pdf',job+'.dvi'],all,f=>f===job+'.pdf');
       pdf=r.files[job+'.pdf']||null; dlog=r.out;
       // 途中で止まると、こわれたPDFが残る。最後まで書けたものだけを渡す
       if(pdf&&(r.code!==0||!dec(pdf.subarray(-64)).includes('%%EOF'))) pdf=null; steps.push({name:'dvipdfmx',...r.t,code:r.code,heap:r.heap});
@@ -126,5 +137,5 @@ class Engine{
     return {pdf,notes,sync:pdf&&all[job+'.synctex']||null,log,dlog,code,runs:n,steps,ms:performance.now()-T};
   }
 }
-g.PTeX={Pack,Engine,run,mount};
+g.PTeX={KINDS,Pack,Engine,run,mount};
 })(typeof self!=='undefined'?self:globalThis);

@@ -3,10 +3,11 @@
 - e-upTeX / e-pTeX（pLaTeXの本体）、kpathsea、ptexenc：TeX Live 2026 のソースから。e-upTeX系は修正BSDなど、kpathseaはLGPL 2.1以降、TeX Liveの付属部分にGPL 2以降を含む
 - dvipdfmx（PDFを作る所）：GPL 2以降
 - upBibTeX（pBibTeXとして使用）：BibTeXとpBibTeXの配布条件（自由に使用・再配布可）。mendex：修正BSD
+- pdfTeX（pdfLaTeXの本体）：GPL 2以降。中で使う xpdf：GPL 2または3。BibTeX：自由に使用・再配布可
 - zlib、libpng：それぞれのゆるいライセンス。zstd（ほどく所）：BSD
 - LaTeX本体とパッケージ、クラスファイル：LPPLなど。Debian/Ubuntuの自由な配布物（main/universe）に入っているものだけを使用
 - 日本語フォント 原ノ味（Harano Aji）：SIL OFL 1.1
-- 欧文フォント：AMSFonts（OFL）、Latin Modern（GUST Font License）、cm-super（GPL、PDFへの埋め込みは自由という例外つき）
+- 欧文フォント：AMSFonts（OFL）、Latin Modern（GUST Font License）、cm-super（GPL、PDFへの埋め込みは自由という例外つき）、URWの35書体（GPL、同じ例外つき）、Charter、Utopia（それぞれの自由な配布条件）
 - PDFの表示 pdf.js 3.11.174：Apache 2.0
 - 書く欄 CodeMirror 6（lib/cm.js。view 6.44、state 6.7、commands 6.11 など）：MIT、Copyright (C) 2018 by Marijn Haverbeke and others
 - Emscripten の実行部分：MIT / NCSA
