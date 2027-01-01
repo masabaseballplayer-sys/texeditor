@@ -2,7 +2,7 @@
 // 大きな2つ（bin/ の .bin）は、時間切れで止まらないよう画面の側（js/web.js）が取りこむ。
 // 下の VER・FILES・BIG は build_web.py が書く。中身が変わると VER も変わり、新しい版として配られる。
 "use strict";
-const VER = "1-6520606fb2";
+const VER = "1-636bc8c1a5";
 const FILES = {
  "LICENSES.txt": "2ac16fc66499fe0df56e07e65be6c78f733552d3b1ca030ddb8f471e9cf87ccd",
  "bin/bib.bin": "f5a6e725b84a973553921ba62005c3b9a054d8d0c2160e5250ce2cb31896c23b",
@@ -16,10 +16,10 @@ const FILES = {
  "bin/plus.json": "1001a9931a49080883bd5339db010fbef51bc48dfb5e1110c5ba5fa02914401d",
  "bin/wide.json": "6712da9bc7a3651d46a6540e88fe76a5339368117d24b9298fcf315c833eb90a",
  "bin/zstd.wasm": "6866f7ce9a8ce185230319815169108784fd66d64dc5917401d988f9c47a66de",
- "icons/icon-180.png": "7f538783de0fd21aaab0e0959bd7a84a43381fb6a9103fb7e219675feb7c7ad0",
- "icons/icon-192.png": "b5c791e4fb87bcf738e37d7f7db0d73990ff5bf6bdcfa445b294635e66ed1de1",
- "icons/icon-512.png": "89d9abe26da1764359adc673bb8f851c92fa3cbaff015193066b41c465e02890",
- "index.html": "848632f986b35b8b81fd29d5f92cf7cfa15432afa3e8a0457b45b5d6b4bac7e4",
+ "icons/icon2-180.png": "8282e5da44903df0f9cd48f45b98348d00bcfe443bb53097a99aec6a073a05ff",
+ "icons/icon2-192.png": "597f0027584572dbc64e4fc0d8913ed2495fa14e9438311a26e75722dc21ec7e",
+ "icons/icon2-512.png": "fe5e628756704e7eefc90e8b21672b72d982dc9b6945e1c2ccd933b56331dfa1",
+ "index.html": "8b43906b39276cc4c17902405ee12cae3e6fd20756fc2755c0efa0905ecab359",
  "js/app.js": "63645c0704ab88264cbc2528bdd654ac8dfd4d94e7e60cbd68fbdb46e1c86174",
  "js/dvipdfmx.js": "3114e017aa10d07ed70e7d2e29dd3f1b3edb8baead0f881ae39254a945ff3da5",
  "js/editor.js": "9c62020d2e3a3ce19eb71a0571be001dd8beef18bb0d295d266ef5f92bb92d94",
@@ -39,7 +39,7 @@ const FILES = {
  "lib/pdf-data.js": "20014820cb8bc21d535e0b6000fbea685327732378cad9b0702ace4d6e5b0f7c",
  "lib/pdf.min.js": "978fd1b2d134a98e98966186a97777bebf87d8e770dadab1ece3687e21a5aa6c",
  "lib/pdf.worker.min.js": "38cde5311957b86bc3669f93e7d2566de333a90055ed6635bef60d9bf00e96f2",
- "manifest.webmanifest": "5d19d91ff60f3d321e882f61319001171a5f5e6d9a0ab3ff2178de4a62fe98c0",
+ "manifest.webmanifest": "861950112a44b717fedb2047d81a380707c2916fdc851dad990fe6b69685703e",
  "sample/mihon1.tex": "5738db5390229743b2b4b459bfe4450a2af25db0611986656b82a1632d0d8b4e",
  "sample/mihon2.tex": "93765764fd0ba2294e75b8f2f1972fc6f8c007f358fb47bf7dbdcdd1d838d8c4",
  "sample/mihon3.bib": "f5c783a29e764062d37e0a96fc6702a66906487e5f94b4baaed49352b4ec5421",

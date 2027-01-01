@@ -14,11 +14,11 @@ once('<meta charset="utf-8">','''<meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="'''+NAME+'''">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png">''')
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon2-180.png"><link rel="icon" type="image/png" href="icons/icon2-192.png">''')
 once('<main>','<p id="home" hidden style="margin:0;padding:8px 16px;font-size:14px">圏外で使うときは、先に共有ボタン →「ホーム画面に追加」。取りこみは、ホーム画面から開いた時にもう一度だけ行います。</p>\n<main>')
 once('/*WEB*/</script>','</script>\n<script src="js/web.js"></script>')
 open(O+'/index.html','w',encoding='utf-8').write(s)
-json.dump({"name":NAME,"short_name":NAME,"lang":"ja","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#0b5d73","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}]},open(O+'/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
+json.dump({"name":NAME,"short_name":NAME,"lang":"ja","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#0b5d73","icons":[{"src":"icons/icon2-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon2-512.png","sizes":"512x512","type":"image/png"}]},open(O+'/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 F={};BIG={};OPT={}
 OPTIONAL=('js/pdftex.js','js/bibtex.js','bin/pdftex.wasm','bin/bibtex.wasm','bin/pdf.bin','bin/pdf.json') # pdfLaTeXを使う人だけ
 for r,ds,fs in os.walk(O):
