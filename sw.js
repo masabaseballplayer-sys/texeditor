@@ -2,29 +2,35 @@
 // 大きな2つ（bin/ の .bin）は、時間切れで止まらないよう画面の側（js/web.js）が取りこむ。
 // 下の VER・FILES・BIG は build_web.py が書く。中身が変わると VER も変わり、新しい版として配られる。
 "use strict";
-const VER = "1-a194d12577";
+const VER = "1-5b366c5d47";
 const FILES = {
- "LICENSES.txt": "0893f3d1690682e3e2012946588ac297244b5c6ed5a28d8bbd254882fa6642f3",
+ "LICENSES.txt": "bb0738fbfa2e7de11c9fa644e9ff61c01634aaf01c70b539f109a91e3075629a",
+ "bin/bib.bin": "f5a6e725b84a973553921ba62005c3b9a054d8d0c2160e5250ce2cb31896c23b",
+ "bin/bib.json": "baf2889b2be005c5e73b5cbfa9852e36b21a42d895fd96c525f3ee953da017fc",
  "bin/core.json": "0375a126a95b44fcb5b97c813e4fd2837ba982f527549272ab7931b7a78f33ff",
  "bin/dvipdfmx.wasm": "127f06233e105f813c8a81fbb236a996de9e65eb8b171d19d06461e7e9a401f2",
  "bin/euptex.wasm": "a5212a613085971749167d177a1c5d5c4f79a560509f97bc225b456d25cd6d3f",
+ "bin/mendex.wasm": "0dbbac018e2a7701c6de5379c79bef231bf7d641e569300c0d8636fbc5577895",
+ "bin/pbibtex.wasm": "4955324d4c81467a75d0976c1a9864cffb9fe34711656c33adc1d10de70a6133",
  "bin/wide.json": "6712da9bc7a3651d46a6540e88fe76a5339368117d24b9298fcf315c833eb90a",
  "bin/zstd.wasm": "6866f7ce9a8ce185230319815169108784fd66d64dc5917401d988f9c47a66de",
  "icons/icon-180.png": "7f538783de0fd21aaab0e0959bd7a84a43381fb6a9103fb7e219675feb7c7ad0",
  "icons/icon-192.png": "b5c791e4fb87bcf738e37d7f7db0d73990ff5bf6bdcfa445b294635e66ed1de1",
  "icons/icon-512.png": "89d9abe26da1764359adc673bb8f851c92fa3cbaff015193066b41c465e02890",
- "index.html": "4e21ad92e5842580507fbf0746f9590628067740eb128c06909779c743e33877",
- "js/app.js": "e06568508090de7e1797c9a56e3ec6e5a416f660599208750bfed4ddbb6c26d9",
+ "index.html": "8e0e6f2ecbcd07a2bd38e99f82db1d41099c4645e03ad2d69a4016aaca13c4d2",
+ "js/app.js": "6a6ccb35c6b2376199505b5ed934f5600537ec467d92f3adf1df98247a0d17cd",
  "js/dvipdfmx.js": "3114e017aa10d07ed70e7d2e29dd3f1b3edb8baead0f881ae39254a945ff3da5",
  "js/editor.js": "9c62020d2e3a3ce19eb71a0571be001dd8beef18bb0d295d266ef5f92bb92d94",
- "js/engine.js": "11153e77b188771dca236fbc0b5d146c5ec23c92a74f6264bb5877c0bb324c68",
+ "js/engine.js": "8bd671a59e59b66019ffd5b84026b5f3f1622dadab0bd707426fb4eb9d0a20ee",
  "js/euptex.js": "73ce7c8ec5bd080bb55abc4ea801e4e07787094911906ebc7120dac6ae9a7627",
+ "js/mendex.js": "f58054a27092880b585573abf06745be290f5baccfb079881a0b9b0ebd7e15ac",
+ "js/pbibtex.js": "19d2f784b7662403b07db4d1a40270f1a5b66a9eec2584d8a18e1b8e72455317",
  "js/pdfview.js": "4b57b5e84e0bd5f962f3108b590c405e76124dcb83ab8d98bdc70c1152f3a87c",
  "js/store.js": "2672a9e60fe103876836912df054450cc4d928f44b4f9871d06c07ab25d522e4",
  "js/sync.js": "6917fcb64addaad3e60ac2907eca201c7b3e8e22aa74679db623fd22f44fc346",
- "js/text.js": "3e013550eb5ab3b0c38e018d1580e1ed964002cc61cae42fb554bbc10e0b0a9c",
+ "js/text.js": "3377dd71edfa45276c909162ff769c7cd77722e8fb7fad183d05bba688e14d14",
  "js/web.js": "de008a5a97abfabc289f0fbf97bed1e79f2c4dbe2408cd5ae04e63505d9f46cd",
- "js/worker.js": "ac35617659df02eccf4e85937970fa8aad9dcd7ecfeaf83bfd76fe093238313f",
+ "js/worker.js": "b03d7147e049846fa2859f4338d2149bb57423ad2bafb35c756b268eeb6f1e66",
  "js/write.js": "16a848ac674f0b226f73ba29ee004b6b59876d638c79b17defac61f3c65b055a",
  "js/zstd.js": "5f8b9bd3512c1965399bb016b7e9f0a20cbc40be064275f71b958349f61132c5",
  "lib/cm.js": "62651cb18c6f1dda823cf9cec28858aa4a04370439c53e05761aba079a05e70a",
@@ -34,6 +40,8 @@ const FILES = {
  "manifest.webmanifest": "5d19d91ff60f3d321e882f61319001171a5f5e6d9a0ab3ff2178de4a62fe98c0",
  "sample/mihon1.tex": "5738db5390229743b2b4b459bfe4450a2af25db0611986656b82a1632d0d8b4e",
  "sample/mihon2.tex": "93765764fd0ba2294e75b8f2f1972fc6f8c007f358fb47bf7dbdcdd1d838d8c4",
+ "sample/mihon3.bib": "f5c783a29e764062d37e0a96fc6702a66906487e5f94b4baaed49352b4ec5421",
+ "sample/mihon3.tex": "f36bb2ee3402b949b0d08e5e27e94e3f15f5508f4bff36fbcb6c4ba05aa77838",
  "sample/zu.png": "cace0529aa92c4e57ded623f014d8160d69b03380cfac20fe13a7d498f749fd1"
 };
 const BIG = {

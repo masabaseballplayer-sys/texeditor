@@ -3,7 +3,7 @@ set -e
 W=/home/user/w/root/w; S=$W/web/source; rm -rf $S; mkdir -p $S/build $S/stub $S/tools
 cd $W/src/tl
 X=""; for d in luatexdir texprofdir hitexdir doc mplibdir mfluadir mfluajitdir xetexdir omegaware omegafonts tests triptrap alephdir cwebdir ctiedir pmpostdir otps; do X="$X --exclude=texk/web2c/$d"; done
-E=""; for x in makeindexk; do [ -n "$WITH_INDEX" ] && E="$E texk/$x"; done
+E="texk/mendexk"
 tar $X --exclude='*/tests' --exclude=autom4te.cache --sort=name --owner=0 --group=0 --numeric-owner --mtime=2026-03-03 -cf - configure configure.ac aclocal.m4 version.ac tardate.ac Makefile.am Makefile.in am README* build-aux m4 debian/copyright debian/changelog texk/README texk/kpathsea texk/ptexenc texk/dvipdfm-x texk/web2c $E | xz -9e > $S/texlive-src-used.tar.xz
 cd $W; cp libs.sh tl.sh mk1.sh mk2.sh link.sh zstd.sh build_all.sh used.txt ec-lm.map ini/files.txt $S/build/; cp stub/*.c $S/stub/; for f in pfx/include/paper.h stub/paper.h; do [ -f $f ] && cp $f $S/stub/; done
 cp tools/{stage.py,pack.py,eclm.py,mkfmt.cjs,node.cjs,engine.js,texmf-head.cnf,build_web.py,mk_source.sh} $S/tools/ 

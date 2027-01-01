@@ -43,20 +43,21 @@ self.Text=(()=>{
   /** files: 名前→文字かUint8Array。TeXから呼ばれている名前と、手元の名前の食い違い（フォルダ、大文字小文字）を合わせる。
       alias: [呼ばれる名前,手元の名前]、images: 無い画像、inputs: 無い章、kana: 名前が日本語の画像 */
   function refs(files){
-    const names=[...files.keys()],has=n=>files.has(n),alias=new Map(),images=new Set(),inputs=new Set(),kana=new Set();
+    const names=[...files.keys()],has=n=>files.has(n),alias=new Map(),images=new Set(),inputs=new Set(),kana=new Set(),bibs=new Set();
     const near=f=>{const hit=names.filter(k=>low(k)===low(f));if(hit.length)return hit[0];const h2=names.filter(k=>low(base(k))===low(base(f)));return h2.length?h2[0]:null;};
     const clean=n=>n.trim().replace(/^"|"$/g,'').replace(/^\.\//,'');
     for(const [k,v] of files){ if(typeof v!=='string'||!/\.(tex|ltx|tikz)$/i.test(k)) continue;
       const s=bare(v),dirs=[''];for(const m of s.matchAll(/\\graphicspath\s*\{((?:\s*\{[^{}]*\})+)\s*\}/g))for(const d of m[1].matchAll(/\{([^{}]*)\}/g))dirs.push(clean(d[1]));
       for(const m of s.matchAll(/\\(input|include|subfile|subfileinclude)\s*\{([^{}]+)\}/g)){const n=clean(m[2]);if(/[\\#]/.test(n))continue;
         if(has(n)||has(n+'.tex'))continue;const f=/\.[a-z]+$/i.test(n)?n:n+'.tex',g=near(f);if(g)alias.set(f,g);else if(m[1]!=='input'||!/\.(sty|cls|def|cfg|fd|tikz)$/i.test(n))inputs.add(f);}
+      for(const m of s.matchAll(/\\(?:bibliography|nobibliography)\*?\s*\{([^{}]+)\}/g))for(const x of m[1].split(',')){const f=clean(x).replace(/\.bib$/,'')+'.bib';if(/[\\#]/.test(f)||has(f))continue;const g=near(f);if(g)alias.set(f,g);else bibs.add(f);}
       for(const m of s.matchAll(/\\includegraphics\s*\*?\s*(?:\[[^\]]*\]\s*)?\{([^{}]+)\}/g)){const n=clean(m[1]);if(/[\\#]/.test(n))continue;
         const ext=/\.(png|jpe?g|pdf|e?ps|bmp|gif|heic|webp|svg)$/i.test(n),cand=ext?[n]:IMG.map(e=>n+e).concat(n);let got=null;
         for(const d of dirs)for(const c of cand)if(!got&&has(d+c))got=d+c;
         if(!got)for(const c of cand){const g=near(c);if(g){alias.set(c,g);got=g;break;}}
         if(!got)images.add(n);else if(/[^\x20-\x7e]/.test(n))kana.add(n);}
     }
-    return {alias,images:[...images],inputs:[...inputs],kana:[...kana]};
+    return {alias,images:[...images],inputs:[...inputs],kana:[...kana],bibs:[...bibs]};
   }
   return {isText,decode,zip,crc,refs,isMain,base,stem};
 })();

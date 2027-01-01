@@ -1,0 +1,22 @@
+\documentclass[dvipdfmx,11pt]{jsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{makeidx}
+\makeindex
+\title{文献と索引の見本}
+\author{見本 太郎}
+\date{\today}
+\begin{document}
+\maketitle
+\section{はじめに}
+文献は、mihon3.bib に書いたものを \verb|\cite| で引きます。和書\cite{mihon1}と、英語の論文\cite{sample2,sample3}の例です。
+引いた文献だけが、下の参考文献に並びます。
+
+索引に載せたい言葉には \verb|\index| を付けます。漢字は「読み@漢字」の形で書きます。
+積分\index{せきぶん@積分}、広義積分\index{せきぶん@積分!こうぎ@広義}、Banach空間\index{Banachくうかん@Banach空間}など。
+\newpage
+\section{つぎのページ}
+ここでも積分\index{せきぶん@積分}と、収束\index{しゅうそく@収束}を使います。
+\bibliographystyle{jplain}
+\bibliography{mihon3}
+\printindex
+\end{document}

@@ -25,7 +25,7 @@ for r,ds,fs in os.walk(O):
         p=os.path.relpath(os.path.join(r,f),O)
         if p in('sw.js','README.md') or f.startswith('.') or p.startswith(('source/','licenses/')): continue
         h=hashlib.sha256(open(os.path.join(O,p),'rb').read()).hexdigest()
-        if p.endswith('.bin'): BIG[p]={'sha':h,'size':os.path.getsize(os.path.join(O,p))}
+        if p.endswith('.bin') and os.path.getsize(os.path.join(O,p))>5e6: BIG[p]={'sha':h,'size':os.path.getsize(os.path.join(O,p))}
 BIG=dict(sorted(BIG.items()))
 s=open(O+'/index.html',encoding='utf-8').read(); s=s.replace('<script src="js/web.js">','<script>window.BIG='+json.dumps(BIG)+';</script>\n<script src="js/web.js">'); open(O+'/index.html','w',encoding='utf-8').write(s)
 for r,ds,fs in os.walk(O):

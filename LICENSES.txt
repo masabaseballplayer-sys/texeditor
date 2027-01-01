@@ -2,6 +2,7 @@
 
 - e-upTeX / e-pTeX（pLaTeXの本体）、kpathsea、ptexenc：TeX Live 2026 のソースから。e-upTeX系は修正BSDなど、kpathseaはLGPL 2.1以降、TeX Liveの付属部分にGPL 2以降を含む
 - dvipdfmx（PDFを作る所）：GPL 2以降
+- upBibTeX（pBibTeXとして使用）：BibTeXとpBibTeXの配布条件（自由に使用・再配布可）。mendex：修正BSD
 - zlib、libpng：それぞれのゆるいライセンス。zstd（ほどく所）：BSD
 - LaTeX本体とパッケージ、クラスファイル：LPPLなど。Debian/Ubuntuの自由な配布物（main/universe）に入っているものだけを使用
 - 日本語フォント 原ノ味（Harano Aji）：SIL OFL 1.1

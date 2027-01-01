@@ -100,7 +100,7 @@ async function pack(d){if(d===cur)await keep();const f=d===cur?F:await Store.loa
 const NEW='\\documentclass[dvipdfmx,11pt]{jsarticle}\n\\usepackage{amsmath,amssymb,amsthm}\n\\usepackage{graphicx}\n\n\\title{題名}\n\\author{}\n\\date{\\today}\n\n\\begin{document}\n\\maketitle\n\nここに書きます。\n\n\\end{document}\n';
 const blank0=()=>create('新しい文書',new Map([['main.tex',NEW]]));
 const grab=async f=>{const r=await fetch('sample/'+f);if(r.ok===false)throw new Error(f+' '+r.status);return r;};
-async function sample(n){const f=new Map([['mihon'+n+'.tex',await(await grab('mihon'+n+'.tex')).text()]]);if(n===1)f.set('zu.png',new Uint8Array(await(await grab('zu.png')).arrayBuffer()));return create('見本'+n,f);}
+async function sample(n){const f=new Map([['mihon'+n+'.tex',await(await grab('mihon'+n+'.tex')).text()]]);if(n===1)f.set('zu.png',new Uint8Array(await(await grab('zu.png')).arrayBuffer()));if(n===3)f.set('mihon3.bib',await(await grab('mihon3.bib')).text());return create('見本'+n,f);}
 
 // ---- ファイルを入れる
 async function read(fs){const out=new Map(),msg=[];
@@ -163,26 +163,34 @@ function errors(log){ // 「! …」と、-file-line-error の「./x.tex:12: …
   const out=[]; for(const l of log.split('\n')){ const m=l.match(/^(?:\.\/)?([^\s:][^:]*\.\w+):(\d+): (.*)/);
     if(m){const a=last.alias.get(m[1])||m[1],p=a===JOB+'.tex'?cur.main:a;out.push({p:F.has(p)?p:null,n:+m[2],s:F.has(p)?m[3]:l});}else if(/^! /.test(l)) out.push({s:l}); if(out.length>7) break; } return out;
 }
+// pBibTeXの記録から、直す所だけを日本語にする
+function bibNotes(t){const out=[];for(const l of t.split('\n')){let m;
+  if(m=l.match(/I didn't find a database entry for "(.+)"/))out.push({s:'文献 '+m[1]+' が、.bib の中にありません'});
+  else if(m=l.match(/I couldn't open style file (\S+)/))out.push({s:'文献のスタイル '+m[1]+' が入っていません'});
+  else if(m=l.match(/^(.*)---line (\d+) of file (.+\.bib)$/)){const p=last.alias.get(m[3])||m[3];out.push({p:F.has(p)?p:null,n:+m[2],s:(/Repeated entry/.test(m[1])?'同じ名前の文献が2つあります':'.bib の書き方に間違いがありそうです（'+m[1].trim()+'）')+(F.has(p)?'':' '+m[3])});}
+  if(out.length>5)break;}return out;}
 // 無い画像の場所に置く灰色の四角。これがないと、ほかのページまでPDFにならない
 const gray=()=>new Promise((ok,ng)=>{const c=document.createElement('canvas');c.width=240;c.height=160;const x=c.getContext('2d');x.fillStyle='#d9dde0';x.fillRect(0,0,240,160);x.strokeStyle='#59636d';x.strokeRect(1,1,238,158);x.fillStyle='#1b1f23';x.font='20px sans-serif';x.textAlign='center';x.fillText('画像がありません',120,87);
   c.toBlob(b=>b?b.arrayBuffer().then(a=>ok(new Uint8Array(a)),ng):ng(new Error('四角を作れません')),'image/png');});
-let last={alias:new Map(),images:[],inputs:[],kana:[]};
+let last={alias:new Map(),images:[],inputs:[],kana:[],bibs:[]};
 async function make(){
   if(!ready||busy||!cur) return; busy=true;paint();await keep();info('始めています');
   if(!F.has('zu.png')&&/\{zu\.png\}/.test(F.get(cur.main)||'')) await grab('zu.png').then(r=>r.arrayBuffer()).then(b=>{const u=new Uint8Array(b);F.set('zu.png',u);list();return keep([['zu.png',u]]);}).catch(e=>note('見本の画像: '+e));
   last=Text.refs(F);last.id=cur.id;const f={};
   for(const [k,v] of F){const u=typeof v==='string'?enc(v.replace(/\r\n?/g,'\n')):v;f[k]=u;}
   for(const [a,g] of last.alias) f[a]=f[g];
-  f[JOB+'.tex']=f[cur.main];const b=Text.stem(cur.main);for(const x of ['.bbl','.ind'])if(f[b+x]&&b!==JOB)f[JOB+x]=f[b+x];
+  f[JOB+'.tex']=f[cur.main];const b=Text.stem(cur.main);if(f[b+'.bbl']&&last.bibs.length)f[JOB+'.bbl']=f[b+'.bbl'];else delete f[JOB+'.bbl']; // .bib が無くて .bbl があるときは、それを使う
   const can=last.images.filter(n=>!/^\/|\.\.\//.test(n)&&(!/\.[a-z]+$/i.test(n)||/\.(png|jpe?g)$/i.test(n))&&/^[\x20-\x7e]+$/.test(n));
   if(can.length) try{const g=await gray();for(const n of can) f[/\.[a-z]+$/i.test(n)?n:n+'.png']=g;}catch(e){note('代わりの四角: '+e.message);}
   w.postMessage({t:'make',files:f,main:JOB+'.tex',key:cur.id});
 }
 async function done(r){
   if(!busy||!cur||last.id!==cur.id) return; busy=false; let er=errors(r.log);
-  const pre=last.images.map(n=>({s:/\.e?ps$/i.test(n)?'画像 '+n+' は使えません。EPSはまだ読めないので、PNGかPDFにしてください。':'画像 '+n+' が入っていません。「ファイルを入れる」で入れてください。'})).concat(last.inputs.map(n=>({s:n+' が入っていません。「ファイルを入れる」で入れてください。'})),last.kana.map(n=>({s:'画像 '+n+' は、名前が日本語なのでPDFに入れられません（pLaTeXの決まりです）。「文書」の窓で、英字と数字の名前に変えてください。'})));
+  const pre=last.images.map(n=>({s:/\.e?ps$/i.test(n)?'画像 '+n+' は使えません。EPSはまだ読めないので、PNGかPDFにしてください。':'画像 '+n+' が入っていません。「ファイルを入れる」で入れてください。'})).concat(last.inputs.map(n=>({s:n+' が入っていません。「ファイルを入れる」で入れてください。'})),last.kana.map(n=>({s:'画像 '+n+' は、名前が日本語なのでPDFに入れられません（pLaTeXの決まりです）。「文書」の窓で、英字と数字の名前に変えてください。'})),F.has(Text.stem(cur.main)+'.bbl')?[]:last.bibs.map(n=>({s:'文献 '+n+' が入っていません。「ファイルを入れる」で入れてください。'})));
+  const bn=last.bibs.length?[]:bibNotes(r.notes&&r.notes.bib||'');
   if(last.images.length) er=er.filter(x=>!/pipe command|size of graphic/.test(x.s)); er=pre.concat(er);
   if(!r.pdf){const m=r.dlog.match(/fatal: (.*)/);if(m&&!pre.length)er.push({s:'PDFにする所で止まりました: '+m[1]});}
+  const hard=er.length;er=er.concat(bn);
   er.forEach(x=>note('TeX: '+(x.p?x.n+'行目 ':'')+x.s)); r.steps.forEach(s=>note(s.name+' '+Math.round(s.run)+'ms 終わり方'+s.code));
   const many=[...F.keys()].filter(isT).length>1;
   $('errs').replaceChildren(...er.map(x=>x.p?el('li',{},el('button',{textContent:(many?x.p+' の':'')+x.n+'行目へ',onclick:()=>{document.body.dataset.tab='src';tabs();openFile(x.p,x.n);}}),' '+x.s):el('li',{textContent:x.s})));
@@ -191,7 +199,7 @@ async function done(r){
   if(r.pdf){document.body.dataset.tab='pdf';tabs();pdf=r.pdf;sync=r.sync; // 先にPDFの側を出す（幅が決まらないと、ぼやけた絵になる）
    if(url)URL.revokeObjectURL(url);url='';
     const n=await show(r.pdf).catch(e=>{note('PDFの表示: '+e.message);info('PDFはできましたが、画面に出せませんでした：'+e.message,true);return -1;});
-    if(n!==-1) info((er.length?(last.images.length?'入っていない画像があります。そこは灰色にしてPDFにしました。':'エラーがありますが、できた所までをPDFにしました。'):'PDFができました。')+(n||'?')+'ページ、'+sec+'秒',er.length>0),note('組版'+r.runs+'回、メモリ'+Math.round(heap/1e6)+'MB');
+    if(n!==-1) info((hard?(last.images.length?'入っていない画像があります。そこは灰色にしてPDFにしました。':'エラーがありますが、できた所までをPDFにしました。'):bn.length?'PDFができました。文献に、確かめる所があります。':'PDFができました。')+(n||'?')+'ページ、'+sec+'秒',hard>0),note('組版'+r.runs+'回、メモリ'+Math.round(heap/1e6)+'MB');
   }else info('PDFになりませんでした（'+sec+'秒）。下のエラーを見てください。',true);
   paint();
 }
@@ -224,7 +232,7 @@ $('pname').onchange=()=>{const n=$('pname').value.trim();if(n){cur.name=n;keep()
 $('pnew').onclick=async()=>{await blank0();$('panel').close();};
 $('pzip').onclick=()=>pack(cur);
 $('ptex').onclick=()=>ask($('ptexrow'),'新しいファイルの名前','sho1.tex','足す',async n=>{const b=badName(n);if(b)return b;if(!Text.isText(n))n+='.tex';if(F.has(n))return '同じ名前のファイルがあります';if(dirty)await keep();F.set(n,'');await keep([[n,'']]);$('panel').close();openFile(n);ed.focus();});
-for(const n of [1,2])$('s'+n).onclick=async()=>{try{await sample(n);$('panel').close();}catch(e){info('見本を読めませんでした',true);}};
+for(const n of [1,2,3])$('s'+n).onclick=async()=>{try{await sample(n);$('panel').close();}catch(e){info('見本を読めませんでした',true);}};
 $('copy').onclick=async()=>{const t=document.title+' 版6\n'+navigator.userAgent+'\n画面 '+innerWidth+'x'+innerHeight+' ファイル '+[...F.keys()].join(', ')+'\n'+trail.join('\n');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました';}catch(e){$('log').textContent=t+'\n\n'+$('log').textContent;$('copy').textContent='下に出しました';$('log').parentNode.open=true;}setTimeout(()=>{$('copy').textContent='記録をコピー';},3000);};
 document.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey))return;if(e.key==='Enter'){e.preventDefault();make();}else if(e.key==='f'&&!e.shiftKey&&!e.altKey&&!document.querySelector('dialog[open]')){e.preventDefault();document.body.dataset.tab='src';tabs();Write.find(true);}});

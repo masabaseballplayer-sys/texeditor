@@ -18,6 +18,9 @@ async function start(S){
   const z=await zstdModule({instantiateWasm(im,cb){WebAssembly.instantiate(zw,im).then(r=>cb(r.instance,r.module));return {};}}),J=u=>JSON.parse(new TextDecoder().decode(u));
   const [tm,dm]=await Promise.all([WebAssembly.compile(tw),WebAssembly.compile(dw)]);
   eng=new PTeX.Engine({tex:{factory:euptexModule,wasm:tm},dvi:{factory:dvipdfmxModule,wasm:dm},packs:[new PTeX.Pack(z,J(ci),cb)]});
+  let tp;eng.tools=()=>tp=tp||(async()=>{ // 文献と索引の道具は、使う文書のときだけ読む
+    importScripts(B+'js/pbibtex.js',B+'js/mendex.js');const [bw,mw,bi,bb]=await Promise.all(['pbibtex.wasm','mendex.wasm','bib.json','bib.bin'].map(f=>bytes(f))),[bm,mm]=await Promise.all([WebAssembly.compile(bw),WebAssembly.compile(mw)]);
+    return {bib:{factory:pbibtexModule,wasm:bm},idx:{factory:mendexModule,wasm:mm},packs:[eng.packs[0],new PTeX.Pack(z,J(bi),bb)]};})().catch(e=>{tp=null;throw new Error('文献と索引の道具を読めません: '+e.message);});
   say('core',{ms:performance.now()-t});
   widePromise=(async()=>{const [wi,wb]=await Promise.all([bytes('wide.json'),bytes('wide.bin',S.wide,'追加のパッケージ')]); wide=new PTeX.Pack(z,J(wi),wb); say('wide',{ms:performance.now()-t});})();
   widePromise.catch(e=>say('widefail',{msg:e.message}));
