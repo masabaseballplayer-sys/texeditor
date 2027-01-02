@@ -283,7 +283,7 @@ $('pzip').onclick=()=>pack(cur);
 const newName=()=>{for(let i=1;;i++)if(!F.has('sho'+i+'.tex'))return 'sho'+i+'.tex';};
 $('ptex').onclick=()=>ask($('ptexrow'),'名前（.tex や .bib）',newName(),'足す',async n=>{const b=badName(n);if(b)return b;if(!Text.isText(n))n+='.tex';if(F.has(n))return '同じ名前のファイルがあります';if(dirty)await keep();F.set(n,'');await keep([[n,'']]);$('ptexrow').querySelector('.ask button:last-of-type').click();toTeX0();openFile(n);ed.focus();});
 for(const n of [1,2,3])$('s'+n).onclick=async()=>{try{await sample(n);toDoc();}catch(e){info('見本を読めませんでした',true);}};
-$('copy').onclick=async()=>{const t=document.title+' 版9 '+KIND[kindOf()]+'\n'+navigator.userAgent+'\n画面 '+innerWidth+'x'+innerHeight+' ファイル '+[...F.keys()].join(', ')+'\n'+trail.join('\n');
+$('copy').onclick=async()=>{const t=document.title+' 版10 '+KIND[kindOf()]+'\n'+navigator.userAgent+'\n画面 '+innerWidth+'x'+innerHeight+' ファイル '+[...F.keys()].join(', ')+'\n'+trail.join('\n');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました';}catch(e){$('log').textContent=t+'\n\n'+$('log').textContent;$('copy').textContent='下に出しました';$('log').parentNode.open=true;}setTimeout(()=>{$('copy').textContent='記録をコピー';},3000);};
 document.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey))return;if(inList())return;if(e.key==='Enter'){e.preventDefault();make();}else if(e.key==='f'&&!e.shiftKey&&!e.altKey&&!document.querySelector('dialog[open]')){e.preventDefault();toTeX0();Write.find(true);}});
 for(const b of document.querySelectorAll('[data-to]'))b.onclick=()=>{document.body.dataset.tab=b.dataset.to;tabs();};
@@ -311,6 +311,8 @@ if(fine){$('fhint').textContent='TeX、bib、画像を入れられます。フ�
 // ---- 端末に渡す（保存・共有）
 const dl=self.claude?.use?self.claude.use('downloads').catch(()=>null):Promise.resolve(null);
 const MIME={pdf:'application/pdf',zip:'application/zip',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg'};
+// 共有の画面を出すのは、iPhone・iPad・Androidだけ。パソコンは、画面に触れるものでも、ふつうにダウンロードする（iPadは Macintosh と名乗るので、触れるMacはiPadとみなす）
+const handy=()=>/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 async function give([name,data]){
   const ext=(name.match(/\.(\w+)$/)||[])[1]||'';let blob=data instanceof Blob?data:new Blob([data],{type:MIME[ext.toLowerCase()]||'text/plain'});
   const d=window.WEB?null:await Promise.race([dl,new Promise(r=>setTimeout(r,1500,null))]);
@@ -319,7 +321,7 @@ async function give([name,data]){
       return void await d.save({filename:name,data:blob});}
     if(!window.WEB) return info('この画面では保存できませんでした',true);
     const f=new File([blob],name,{type:blob.type});
-    if(navigator.canShare?.({files:[f]})&&navigator.maxTouchPoints>1) return void await navigator.share({files:[f]});
+    if(handy()&&navigator.canShare?.({files:[f]})) return void await navigator.share({files:[f]});
     const u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   }catch(e){if(e&&e.name!=='AbortError'){note('書き出し: '+(e.code||e.message));info('書き出しませんでした',false);}}
 }
