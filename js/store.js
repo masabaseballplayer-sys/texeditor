@@ -23,6 +23,8 @@ self.Store=(()=>{
       return new Map(ks.result.map((k,i)=>[k.slice(doc.id.length+1),vs.result[i]]));},
     async drop(doc){if(mem){mem.docs.delete(doc.id);for(const k of [...mem.data.keys()])if(k.startsWith(doc.id+'/'))mem.data.delete(k);return;}
       await tx(['docs','data'],'readwrite',(d,x)=>{d.delete(doc.id);x.delete(span(doc.id));});},
+    /** 文書ごとのファイルの数。中身は読まない */
+    async counts(){const out=new Map(),add=k=>{const i=k.slice(0,k.indexOf('/'));out.set(i,(out.get(i)||0)+1);};if(mem)[...mem.data.keys()].forEach(add);else(await tx(['data'],'readonly',x=>x.getAllKeys())).forEach(add);return out;},
     /** 前の版でしまった画像 */
     async old(){if(mem)return new Map();let ks,vs;await tx(['files'],'readonly',x=>{ks=x.getAllKeys();vs=x.getAll();});return new Map(ks.result.map((k,i)=>[k,new Uint8Array(vs.result[i])]));},
   };

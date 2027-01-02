@@ -9,7 +9,7 @@
 - 日本語フォント 原ノ味（Harano Aji）：SIL OFL 1.1
 - 欧文フォント：AMSFonts（OFL）、Latin Modern（GUST Font License）、cm-super（GPL、PDFへの埋め込みは自由という例外つき）、URWの35書体（GPL、同じ例外つき）、Charter、Utopia（それぞれの自由な配布条件）
 - PDFの表示 pdf.js 3.11.174：Apache 2.0
-- 書く欄 CodeMirror 6（lib/cm.js。view 6.44、state 6.7、commands 6.11 など）：MIT、Copyright (C) 2018 by Marijn Haverbeke and others
+- 書く欄 CodeMirror 6（lib/cm.js。view 6.44、state 6.7、commands 6.11、autocomplete 6.20 など）：MIT、Copyright (C) 2018 by Marijn Haverbeke and others
 - Emscripten の実行部分：MIT / NCSA
 
 変えた所：ブラウザ用の小さな設定ファイル、itemizeの●などの対応表、紙の大きさの小さな置きかえ（libpaperは未使用）。TeXと組版のソースは変えていない（Ubuntuの修正のみ）。

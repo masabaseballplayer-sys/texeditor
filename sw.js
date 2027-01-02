@@ -2,9 +2,9 @@
 // 大きな2つ（bin/ の .bin）は、時間切れで止まらないよう画面の側（js/web.js）が取りこむ。
 // 下の VER・FILES・BIG は build_web.py が書く。中身が変わると VER も変わり、新しい版として配られる。
 "use strict";
-const VER = "1-636bc8c1a5";
+const VER = "1-20a480d01e";
 const FILES = {
- "LICENSES.txt": "2ac16fc66499fe0df56e07e65be6c78f733552d3b1ca030ddb8f471e9cf87ccd",
+ "LICENSES.txt": "7152f14306b1ebf6fd2b8a3a1c157d343c62ce1898a429ce2f71f91e130e6727",
  "bin/bib.bin": "f5a6e725b84a973553921ba62005c3b9a054d8d0c2160e5250ce2cb31896c23b",
  "bin/bib.json": "baf2889b2be005c5e73b5cbfa9852e36b21a42d895fd96c525f3ee953da017fc",
  "bin/core.json": "0375a126a95b44fcb5b97c813e4fd2837ba982f527549272ab7931b7a78f33ff",
@@ -19,23 +19,24 @@ const FILES = {
  "icons/icon2-180.png": "8282e5da44903df0f9cd48f45b98348d00bcfe443bb53097a99aec6a073a05ff",
  "icons/icon2-192.png": "597f0027584572dbc64e4fc0d8913ed2495fa14e9438311a26e75722dc21ec7e",
  "icons/icon2-512.png": "fe5e628756704e7eefc90e8b21672b72d982dc9b6945e1c2ccd933b56331dfa1",
- "index.html": "8b43906b39276cc4c17902405ee12cae3e6fd20756fc2755c0efa0905ecab359",
- "js/app.js": "63645c0704ab88264cbc2528bdd654ac8dfd4d94e7e60cbd68fbdb46e1c86174",
+ "index.html": "fa5df262c9c7e53645060191cbb60778cce48b32780348f5148ede6d23f4e886",
+ "js/app.js": "140e340ca48a9c37705755f853c0371e579caa2cda88799a1d5870b6eddb1605",
  "js/dvipdfmx.js": "3114e017aa10d07ed70e7d2e29dd3f1b3edb8baead0f881ae39254a945ff3da5",
- "js/editor.js": "9c62020d2e3a3ce19eb71a0571be001dd8beef18bb0d295d266ef5f92bb92d94",
+ "js/editor.js": "53412f46687849337f065897bf3f71f0b03dcd15794a21b2241272021ed60446",
  "js/engine.js": "477ac04bf4965ad8be3fe7f5ba989003d52cca0b55b0d38c12e584ae82dc2a62",
  "js/euptex.js": "73ce7c8ec5bd080bb55abc4ea801e4e07787094911906ebc7120dac6ae9a7627",
  "js/mendex.js": "f58054a27092880b585573abf06745be290f5baccfb079881a0b9b0ebd7e15ac",
  "js/pbibtex.js": "19d2f784b7662403b07db4d1a40270f1a5b66a9eec2584d8a18e1b8e72455317",
  "js/pdfview.js": "4b57b5e84e0bd5f962f3108b590c405e76124dcb83ab8d98bdc70c1152f3a87c",
- "js/store.js": "2672a9e60fe103876836912df054450cc4d928f44b4f9871d06c07ab25d522e4",
+ "js/store.js": "5068d9242b7f4ac1025a2a4785aed6d098ab382c1e13043307d794d1a5d7bd43",
  "js/sync.js": "28b1549a99f5a0c9e4da3f12ca7f10499aa6dc7a3f755b8ce4cf3d31ba01f48c",
  "js/text.js": "3377dd71edfa45276c909162ff769c7cd77722e8fb7fad183d05bba688e14d14",
  "js/web.js": "de008a5a97abfabc289f0fbf97bed1e79f2c4dbe2408cd5ae04e63505d9f46cd",
+ "js/words.js": "f6d2bb9b6e154117f14fe666cecb63bf891ed7bd9aa21b010fbf12c8d8d2b035",
  "js/worker.js": "e5c5cb72b0dd4ebc06b88fbde2ac08d56f391804c46e6220330b638719d6c701",
  "js/write.js": "5e7ec923184ad30c083bd523d303cd96cdca462b61f7f2bfc4e1bad1ffb54d76",
  "js/zstd.js": "5f8b9bd3512c1965399bb016b7e9f0a20cbc40be064275f71b958349f61132c5",
- "lib/cm.js": "62651cb18c6f1dda823cf9cec28858aa4a04370439c53e05761aba079a05e70a",
+ "lib/cm.js": "dd0b26de074e1c8d4f3850cc487f4d6d5c4421295a3045834d01eac8641eed9a",
  "lib/pdf-data.js": "20014820cb8bc21d535e0b6000fbea685327732378cad9b0702ace4d6e5b0f7c",
  "lib/pdf.min.js": "978fd1b2d134a98e98966186a97777bebf87d8e770dadab1ece3687e21a5aa6c",
  "lib/pdf.worker.min.js": "38cde5311957b86bc3669f93e7d2566de333a90055ed6635bef60d9bf00e96f2",
